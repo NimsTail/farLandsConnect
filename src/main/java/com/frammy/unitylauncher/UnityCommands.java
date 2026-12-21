@@ -257,6 +257,7 @@ public class UnityCommands {
         try (Connection con = DBConnect()) {
             if (con == null) return;
 
+            // nosemgrep: java.lang.security.audit.formatted-sql-string.formatted-sql-string — column проверен по белому списку valid в начале метода, значения идут через ?
             try (PreparedStatement ps = con.prepareStatement(sql.toString())) {
                 int idx = 1;
 
@@ -1102,7 +1103,9 @@ public class UnityCommands {
         try (Connection con = DBConnect()) {
             if (con == null) return resultMap;
 
+            // nosemgrep: java.lang.security.audit.formatted-sql-string.formatted-sql-string — jsonColumn проверен по белому списку validCols выше, значения идут через ?
             String sql = "SELECT " + jsonColumn + " FROM Users WHERE Name = ? LIMIT 1;";
+            // nosemgrep: java.lang.security.audit.formatted-sql-string.formatted-sql-string — jsonColumn проверен по белому списку validCols выше, значения идут через ?
             try (PreparedStatement ps = con.prepareStatement(sql)) {
                 ps.setString(1, keyValue);
                 try (ResultSet rs = ps.executeQuery()) {
