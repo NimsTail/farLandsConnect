@@ -271,6 +271,7 @@ public class UnityCommands {
                 }
 
                 ps.setString(idx, playerName);
+                // nosemgrep: java.lang.security.audit.formatted-sql-string.formatted-sql-string — SQL собран только из имён колонок по белому списку, значения идут через ?
                 ps.executeUpdate();
             }
 
@@ -1108,6 +1109,7 @@ public class UnityCommands {
             // nosemgrep: java.lang.security.audit.formatted-sql-string.formatted-sql-string — jsonColumn проверен по белому списку validCols выше, значения идут через ?
             try (PreparedStatement ps = con.prepareStatement(sql)) {
                 ps.setString(1, keyValue);
+                // nosemgrep: java.lang.security.audit.formatted-sql-string.formatted-sql-string — SQL собран только из имён колонок по белому списку, значения идут через ?
                 try (ResultSet rs = ps.executeQuery()) {
                     if (rs.next()) {
                         JsonObject obj = safeParseObject(rs.getString(1));
